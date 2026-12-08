@@ -33,7 +33,6 @@ cr() {
 
 export PATH="$HOME/.opencode/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
-export PATH="/Users/u:$PATH"
 # rex CLI, shipped inside Rex.app
 export PATH="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS:$PATH"
 
