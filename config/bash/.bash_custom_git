@@ -37,6 +37,7 @@ gl() {
 }
 
 gs() {
+    local output
     output=$(git status -s)
     if [[ -z "$output" ]]; then
         echo "working tree clean"

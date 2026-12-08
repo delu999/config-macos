@@ -1,7 +1,4 @@
 alias code="open -a /Applications/VSCodium.app"
-alias zed="open -a /Applications/Zed.app"
-alias cl="claude --permission-mode bypassPermissions"
-alias co="codex -a never -s danger-full-access"
 alias ll="ls -lahFG"
 
 cr() {
@@ -24,11 +21,12 @@ cr() {
     "$bin" "${@:2}"
 }
 
-export PATH="$HOME/.opencode/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS:$PATH"
 
-export BASH_SILENCE_DEPRECATION_WARNING=1
+export CLICOLOR=1
+
+eval "$(mise activate bash --shims)"
 
 [[ $- == *i* ]] || return 0
 
@@ -51,7 +49,7 @@ fi
 HISTSIZE=100000
 HISTFILESIZE=100000
 HISTCONTROL=ignoreboth
-HISTIGNORE='clear:exit:squash:gs:gl:ll:cd:cl:co:history'
+HISTIGNORE='clear:exit:squash:gs:gl:ll:cd:history'
 HISTTIMEFORMAT='%F %T '
 shopt -s histappend lithist
 bind '"\e[A": history-search-backward'
