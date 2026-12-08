@@ -10,19 +10,36 @@
 
 {
    "$schema": "https://vicinae.com/schemas/config.json",
+   "updates": {
+      "show_notice": false
+   },
    "global_shortcuts": {
       "toggle": "control+SPACE"
    },
    "telemetry": {
       "system_info": false
    },
+   "launcher_window": {
+      "compact_mode": {
+         "enabled": false
+      }
+   },
    "providers": {
+      "ai": {
+         "enabled": false
+      },
+      "browser-extension": {
+         "enabled": false
+      },
       "clipboard": {
          "entrypoints": {
             "history": {
                "shortcut": "super+control+alt+shift+V"
             }
          }
+      },
+      "raycast-compat": {
+         "enabled": false
       }
    }
 }
