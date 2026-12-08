@@ -4,13 +4,6 @@ alias cl="claude --permission-mode bypassPermissions"
 alias co="codex -a never -s danger-full-access"
 alias ll="ls -lahFG"
 
-# Compile a C++ file and run it: cr sol.cpp < in.txt
-# The binary goes to $TMPDIR, so nothing is left in the repo to commit.
-# Warnings: -Wall -Wextra minus the ones that are only noise in competitive
-# programming / Advent of Code (int vs size() compares, unused helpers and
-# variables from a template, cnt[s[i]] with a char index, partial {} inits).
-# Still on: uninitialized use, missing return, if (a = b), x == 1; as a
-# statement, misleading indentation, overflow, format strings, ...
 cr() {
   if [[ $# -eq 0 ]]; then
     echo "usage: cr file.cpp [args...]" >&2
@@ -33,17 +26,12 @@ cr() {
 
 export PATH="$HOME/.opencode/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
-# rex CLI, shipped inside Rex.app
 export PATH="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS:$PATH"
 
-# Silence macOS's "default interactive shell is now zsh" notice.
 export BASH_SILENCE_DEPRECATION_WARNING=1
 
-# Everything below is for interactive shells only (bash also reads ~/.bashrc
-# for commands run over ssh, which need the PATH above but not a prompt).
 [[ $- == *i* ]] || return 0
 
-# git completion (zsh had it built in; bash needs the script from the Command Line Tools)
 git_completion=/Library/Developer/CommandLineTools/usr/share/git-core/git-completion.bash
 [[ -r $git_completion ]] && . "$git_completion"
 unset git_completion
@@ -60,36 +48,15 @@ else
   eval "$(zoxide init bash)"
 fi
 
-# History. Up/Down step through the commands that start with what's typed so far
-# (all of them on an empty line); Ctrl-R (fzf) searches the whole history.
 HISTSIZE=100000
 HISTFILESIZE=100000
-HISTCONTROL=ignoreboth # skip repeats and commands typed with a leading space
+HISTCONTROL=ignoreboth
 HISTIGNORE='clear:exit:squash:gs:gl:ll:cd:cl:co:history'
-HISTTIMEFORMAT='%F %T ' # `history` shows when; also saves timestamps in the file
-shopt -s histappend lithist # keep other shells' history; keep multi-line commands
+HISTTIMEFORMAT='%F %T '
+shopt -s histappend lithist
 bind '"\e[A": history-search-backward'
 bind '"\e[B": history-search-forward'
 bind '"\eOA": history-search-backward'
 bind '"\eOB": history-search-forward'
 
-# After each command: drop it from history if it failed (typos, errors), except
-# when it was stopped by a signal (Ctrl-C, closed terminal, ...) or ran >= 5s
-# (ssh sessions, dev servers, long builds); then write it to ~/.bash_history
-# right away, so new shells see it. The entry is "NUM EPOCH command"; NUM only
-# changes when a command was recorded, so an empty Enter or a command that
-# wasn't recorded never removes the one before it. Runs first in
-# PROMPT_COMMAND and returns the command's status, for starship.
-_history_sync() {
-  local exit=$? num start _
-  read -r num start _ <<<"$(HISTTIMEFORMAT='%s ' builtin history 1)"
-  if [[ -n ${_history_last+x} && $num != "$_history_last" && $start == +([0-9]) ]] &&
-    ((exit != 0 && !(exit > 128 && exit < 255) && EPOCHSECONDS - start < 5)); then
-    builtin history -d -1
-    ((num--))
-  fi
-  _history_last=$num
-  builtin history -a
-  return "$exit"
-}
-PROMPT_COMMAND=(_history_sync "${PROMPT_COMMAND[@]}")
+PROMPT_COMMAND+=('history -a')

@@ -1,7 +1,5 @@
-# undo last commit
 alias gundo='git reset --soft HEAD~1'
 
-# git log
 gl() {
   local dim grn red rst color=never
   if [[ -t 1 ]]; then
@@ -38,7 +36,6 @@ gl() {
   echo ""
 }
 
-# git status
 gs() {
     output=$(git status -s)
     if [[ -z "$output" ]]; then
@@ -48,7 +45,6 @@ gs() {
     fi
 }
 
-# add, commit (with message) and push 
 yeet() {
   if [[ $# -eq 0 ]]; then
     echo 'Usage: yeet "commit message"'
@@ -58,7 +54,6 @@ yeet() {
   git add . && git commit -m "$*" && git push
 }
 
-# squash all the git history in one command and push
 squash() {
   git rev-parse --is-inside-work-tree >/dev/null 2>&1 || {
     echo "squash: not inside a Git repository" >&2
@@ -100,14 +95,12 @@ squash() {
   }
 }
 
-# fast-forward pull every repo in the subdirectories of the current directory, in parallel
 pullall() {
   local grn red rst
   if [[ -t 1 ]]; then
     grn=$'\033[32m'; red=$'\033[31m'; rst=$'\033[0m'
   fi
 
-  # the subshell keeps the background jobs out of job control, so no [n] pid / done lines
   (
     shopt -s nullglob
     local git_dir d old out
