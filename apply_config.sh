@@ -27,4 +27,8 @@ copy_config "config/bash/.bash_custom_git" "$HOME/.bash_custom_git"
 copy_config "config/bash/.bash_profile" "$HOME/.bash_profile"
 copy_config "config/bash/.bashrc" "$HOME/.bashrc"
 
+if [ "$(nvram StartupMute 2>/dev/null | cut -f2)" != "%01" ]; then
+  sudo nvram StartupMute=%01
+fi
+
 echo "Config applied."
